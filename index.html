@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMENA · Test du parcours d’achat</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>LUMENA</h1>
+    <p class="sub">Page de test du parcours : choix du pack → paiement → fiche d’inscription</p>
+  </header>
+
+  <ol class="steps" aria-label="Avancement">
+    <li id="s1" class="on">1. Choix</li>
+    <li id="s2">2. Paiement</li>
+    <li id="s3">3. Fiche</li>
+  </ol>
+
+  <!-- Étape 1 : choix du pack -->
+  <section id="step-choose">
+    <h2>Choisis ton pack</h2>
+    <div class="cards">
+      <article class="card">
+        <h3>PACK 72 H</h3>
+        <p class="price">12 000 FCFA <small>(environ 18 €)</small></p>
+        <button class="btn" data-pack="72h">Choisir ce pack</button>
+      </article>
+      <article class="card">
+        <h3>PACK MENSUEL</h3>
+        <p class="price">50 000 FCFA <small>(environ 76 €)</small></p>
+        <button class="btn" data-pack="mensuel">Choisir ce pack</button>
+      </article>
+      <article class="card">
+        <h3>PACK COMPLET</h3>
+        <p class="price">120 000 FCFA <small>(environ 183 €)</small></p>
+        <button class="btn" data-pack="complet">Choisir ce pack</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- Étape 2 : paiement (simulé) : seul le pack choisi est affiché -->
+  <section id="step-pay" hidden>
+    <h2>Paiement</h2>
+    <article class="card single">
+      <h3 id="pay-name"></h3>
+      <p class="price" id="pay-price"></p>
+      <p class="note">Ceci est une simulation de test : aucun vrai paiement n’est effectué.</p>
+      <button class="btn" id="pay-btn">Simuler le paiement</button>
+      <button class="btn ghost" id="back-btn" type="button">Changer de pack</button>
+    </article>
+  </section>
+
+  <!-- Étape 3 : redirection vers la fiche du pack payé -->
+  <section id="step-done" hidden>
+    <h2>Paiement confirmé</h2>
+    <article class="card single">
+      <p>Merci ! Remplis maintenant ta fiche d’inscription pour <b id="done-name"></b>.</p>
+      <p class="note">Lien de cette fiche (à mettre dans le PDF correspondant) :</p>
+      <input type="text" id="form-link" readonly style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit">
+      <button class="btn ghost" id="copy-link" type="button">Copier le lien</button>
+      <a class="btn" id="go-form" href="#">Ouvrir ma fiche</a>
+    </article>
+  </section>
+
+  <footer>
+    <p>Liens directs : <a href="pack-72h.html">Pack 72 h</a> · <a href="pack-mensuel.html">Pack Mensuel</a> · <a href="pack-complet.html">Pack Complet</a></p>
+    <p class="note">Chaque pack a son propre lien : <span id="all-links"></span></p>
+  </footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
